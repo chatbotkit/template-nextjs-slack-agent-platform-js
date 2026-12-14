@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+
 import { getServerSession } from 'next-auth'
 import { redirect } from 'next/navigation'
 
@@ -20,9 +22,11 @@ export default async function Page() {
   }
 
   return (
-    <TasksPage
-      userName={session?.user?.name}
-      userImage={session?.user?.image}
-    />
+    <Suspense fallback={null}>
+      <TasksPage
+        userName={session?.user?.name}
+        userImage={session?.user?.image}
+      />
+    </Suspense>
   )
 }
